@@ -1,0 +1,44 @@
+﻿@page "/actividades"
+@rendermode InteractiveServer
+
+<div class="container mt-4">
+    <h3>Mis Actividades</h3>
+
+    <div class="input-group mb-3">
+        <input type="text" @bind="nuevaTarea" class="form-control" placeholder="Escribe una actividad..." />
+        <button class="btn btn-primary" @onclick="Agregar">Agregar</button>
+    </div>
+
+    <ul class="list-group">
+        @foreach (var tarea in listaActividades)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                @tarea
+                <button class="btn btn-danger btn-sm" @onclick="() => Eliminar(tarea)">Eliminar</button>
+            </li>
+        }
+    </ul>
+</div>
+
+@code {
+    private List<string> listaActividades = new List<string> { "Estudiar C#", "Hacer ejercicio" };
+    
+    // Variable para capturar lo que el usuario escribe
+    private string nuevaTarea = "";
+
+    // Método para agregar a la colección
+    private void Agregar()
+    {
+        if (!string.IsNullOrWhiteSpace(nuevaTarea))
+        {
+            listaActividades.Add(nuevaTarea);
+            nuevaTarea = ""; // Limpia el cuadro de texto
+        }
+    }
+
+    // Método para eliminar de la colección
+    private void Eliminar(string tareaABorrar)
+    {
+        listaActividades.Remove(tareaABorrar);
+    }
+}
